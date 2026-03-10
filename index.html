@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="game-shell" aria-label="Snake game">
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">Arcade</p>
+            <h1>Snake</h1>
+          </div>
+          <p class="hint">Arrows/WASD to move, Space to pause, R to restart</p>
+        </div>
+
+        <header class="hud">
+          <div class="stat-card">
+            <p class="label">Score</p>
+            <p class="value" id="score">0</p>
+          </div>
+          <div class="stat-card">
+            <p class="label">Best</p>
+            <p class="value" id="best-score">0</p>
+          </div>
+          <div class="stat-card speed-card">
+            <label class="label" for="speed-input">Speed</label>
+            <input id="speed-input" type="range" min="1" max="5" step="1" value="3" />
+            <p class="speed-copy"><span id="speed-label">Normal</span> <span id="speed-ms">140 ms</span></p>
+          </div>
+          <div class="hud-actions">
+            <button id="pause-button" type="button">Pause</button>
+            <button id="restart-button" type="button">Restart</button>
+          </div>
+        </header>
+
+        <div class="board-wrap">
+          <div
+            id="board"
+            class="board"
+            role="grid"
+            aria-label="Snake board"
+            aria-live="polite"
+          ></div>
+          <div id="overlay" class="overlay">
+            <p id="status-title">Press any arrow key or WASD to start</p>
+            <p id="status-copy">Eat food, avoid walls, don't hit yourself.</p>
+          </div>
+        </div>
+
+        <section class="controls" aria-label="Touch controls">
+          <p class="controls-title">Touch controls</p>
+          <button class="control spacer" type="button" tabindex="-1" aria-hidden="true"></button>
+          <button class="control" type="button" data-direction="up">Up</button>
+          <button class="control spacer" type="button" tabindex="-1" aria-hidden="true"></button>
+          <button class="control" type="button" data-direction="left">Left</button>
+          <button class="control" type="button" data-direction="down">Down</button>
+          <button class="control" type="button" data-direction="right">Right</button>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
